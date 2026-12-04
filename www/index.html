@@ -1,91 +1,13 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>کلاس سوم</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial;background:linear-gradient(145deg,#f8e9ed,#e8e4f8,#e4f1ed);color:#49445b;min-height:100vh}
-header{text-align:center;padding:28px 12px 20px;background:#ffffff88;border-radius:0 0 30px 30px}
-h1{margin:5px;font-size:30px;color:#75618f}
-header p{font-size:14px}
-main{padding:18px;max-width:750px;margin:auto}
-.welcome{background:#ffffffaa;border-radius:22px;padding:18px;text-align:center;margin-bottom:20px;line-height:2}
-.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.book{border:0;border-radius:22px;padding:20px 8px;min-height:125px;font-size:17px;color:#514b62;background:#ffffffbb;box-shadow:0 4px 12px #82769a22;cursor:pointer}
-.emoji{display:block;font-size:32px;margin-bottom:12px}
-#details{display:none;background:#ffffffbb;padding:20px;border-radius:22px;margin-top:18px;line-height:2}
-.lesson{background:#f4effa;border:0;border-radius:14px;padding:12px;margin:7px 0;width:100%;color:#514b62;text-align:right;font-size:15px}
-.back{background:#8978a7;color:white;border:0;border-radius:12px;padding:10px 20px;margin-top:12px}
-footer{text-align:center;padding:25px 10px;font-size:12px;color:#766d82}
-</style>
-</head>
-<body>
-<header>
-<h1>🌸 کلاس سوم 🌸</h1>
-<p>بازی و یادگیری با شادی و سرگرمی</p>
-</header>
-<main>
-<div class="welcome">
-<strong>به کلاس سوم خوش آمدی! 🎒</strong><br>
-یکی از کتاب‌ها را انتخاب کن و یادگیری را شروع کن.
-</div>
-<div class="books" id="books"></div>
-<section id="details">
-<h2 id="bookTitle"></h2>
-<p>فهرست فصل‌های کتاب:</p>
-<div id="chapters"></div>
-<button class="back" onclick="goHome()">بازگشت</button>
-</section>
-</main>
-<footer>
-بازی آموزشی کلاس سوم<br>
-تهیه و گردآوری: حامد گلستانی<br>
-تمامی حقوق این مجموعه محفوظ است
-</footer>
-<script>
-const subjects=[
-{name:"فارسی",icon:"📖",chapters:[]},
-{name:"ریاضی",icon:"➗",chapters:[]},
-{name:"علوم تجربی",icon:"🔬",chapters:[]},
-{name:"مطالعات اجتماعی",icon:"🌍",chapters:[]},
-{name:"هدیه‌های آسمانی",icon:"🌷",chapters:[]},
-{name:"قرآن",icon:"📗",chapters:[]}
+<!doctype html><n<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff8ed"><title>کلاس سوم</title><style>
+:root{--ink:#493c4d;--paper:#fffaf2;--pink:#f6c6d0;--blue:#bfe4e9;--yellow:#f8e4a5;--green:#cce5c5;--purple:#d9c9ed}*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Tahoma,"Vazirmatn",sans-serif;background:radial-gradient(ellipse at 12% 8%,#f8d6dd99 0 9%,transparent 24%),radial-gradient(ellipse at 90% 15%,#c9e8e899 0 11%,transparent 27%),radial-gradient(ellipse at 80% 90%,#f8e7b899 0 12%,transparent 28%),#fffaf2;min-height:100vh}.wrap{max-width:760px;margin:auto;padding:20px 16px 40px}.hero{padding:25px 20px;border-radius:28px;background:linear-gradient(135deg,#fff1d9dd,#f9dce6dd 48%,#d9eff0dd);border:2px solid #fff;box-shadow:0 8px 24px #70566a18;text-align:center}.hero h1{font-size:30px;margin:0 0 8px}.hero p{margin:0;font-size:14px}.top{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 18px;gap:8px}.music{border:0;border-radius:18px;padding:11px 14px;background:#d9c9ed;color:#44334e;font-weight:bold;font-size:14px}.tag{font-size:12px;opacity:.75}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.subject{border:2px solid #fff;border-radius:23px;padding:17px 13px;min-height:118px;text-align:right;box-shadow:0 5px 16px #715c6b12;color:var(--ink);font:inherit;cursor:pointer}.subject strong{display:block;font-size:18px;margin:6px 0}.subject small{font-size:12px;opacity:.8}.subject:nth-child(6n+1){background:#f8d9df}.subject:nth-child(6n+2){background:#d6edf0}.subject:nth-child(6n+3){background:#f8e9b9}.subject:nth-child(6n+4){background:#dcebd4}.subject:nth-child(6n+5){background:#e5d9f0}.subject:nth-child(6n){background:#f6dfc9}.panel{margin-top:16px;background:#ffffffc9;border:2px solid white;border-radius:24px;padding:18px;box-shadow:0 5px 18px #715c6b12}.panel h2{margin:0 0 12px;font-size:20px}.back{border:0;border-radius:14px;background:#eee3f4;padding:9px 13px;font:inherit;color:var(--ink);margin-bottom:12px}.chapter{width:100%;text-align:right;border:1px solid #eadfe7;border-radius:15px;background:#fffdf9;padding:14px;margin:6px 0;color:var(--ink);font:inherit}.chapter span{display:block;font-size:12px;opacity:.65;margin-top:5px}.foot{text-align:center;font-size:12px;opacity:.72;margin:24px 0 8px}.hide{display:none}.notice{font-size:13px;line-height:1.9;background:#fff4d8;border-radius:14px;padding:12px;margin-top:12px}
+</style></head><body><main class="wrap"><header class="hero"><h1>🎨 کلاس سوم</h1><p>بازی و یادگیری با رنگ‌های آبرنگی</p></header><div class="top"><span class="tag">بازی آموزشی پایه سوم دبستان</span><button class="music" id="musicBtn">♫ روشن کردن موسیقی</button></div><section id="home"><div class="grid" id="subjects"></div></section><section id="detail" class="panel hide"><button class="back" id="back">← بازگشت</button><h2 id="subjectTitle"></h2><div id="chapters"></div><div class="notice">بخش‌بندی این نسخه بر اساس کتاب‌های ارسالی تنظیم شده است. بانک پرسش‌های چهارگزینه‌ای هر مرحله باید جداگانه از متن درس‌ها تکمیل و بازبینی شود.</div></section><footer class="foot">بازی آموزشی کلاس سوم<br>تهیه و گردآوری: حامد گلستانی</footer></main><audio id="bgm" loop preload="auto" src="Kodak-Bikalam-06.mp3"></audio><script>
+const data=[
+{n:'ریاضی',e:'➗',c:['فصل ۱: الگوها','فصل ۲: عددهای چهار رقمی','فصل ۳: عددهای کسری','فصل ۴: ضرب و تقسیم','فصل ۵: محیط و مساحت','فصل ۶: جمع و تفریق','فصل ۷: آمار و احتمال','فصل ۸: ضرب عددها']},
+{n:'علوم تجربی',e:'🔬',c:['درس ۱: زنگ علوم','درس ۲: خوراکی‌ها','درس ۳: اندازه‌گیری مواد','درس ۴: مواد اطراف ما','درس ۵: آب ماده‌ی باارزش','درس ۶: زندگی ما و آب','درس ۷: نور و مشاهده‌ی اجسام','درس ۸: جست‌وجو کنیم و بسازیم','درس ۹: نیرو، همه‌جا (۱)','درس ۱۰: نیرو، همه‌جا (۲)','درس ۱۱: بکارید و ببینید']},
+{n:'فارسی',e:'📚',c:['فصل اول: نهادها','فصل دوم: بهداشت','فصل سوم: اخلاق فردی و اجتماعی','فصل چهارم: راه زندگی','فصل پنجم: هنر و ادب','فصل ششم: ایران من','فصل هفتم: طبیعت']},
+{n:'قرآن',e:'📖',c:['فصل اول: آموزش روخوانی قرآن کریم','فصل دوم: آموزش نماز','فصل سوم: انس با قرآن کریم']},
+{n:'هدیه‌های آسمانی',e:'🌷',c:['درس ۱: آستین‌های خالی','درس ۲: غروب یک روز بهاری','درس ۳: همیشه با من','درس ۴: در کاخ نمرود','درس ۵: روز دهم','درس ۶: بانوی قهرمان','درس ۷: بوی بهشت','درس ۸: جشن تکلیف','درس ۹: گفت‌وگو با خدا','درس ۱۰: ماه مهمانی خدا','درس ۱۱: عید مسلمانان','درس ۱۲: سخن آسمانی','درس ۱۳: انتخاب پروانه','درس ۱۴: اُمّ‌ابیها','درس ۱۵: همسفر ناشناس','درس ۱۶: داناترین مردم','درس ۱۷: خواب شیرین','درس ۱۸: آینه‌ی سخنگو','درس ۱۹: گندم از گندم بروید','درس ۲۰: باغ همیشه بهار']},
+{n:'مطالعات اجتماعی',e:'🧭',c:['فصل اول: من بزرگ‌تر می‌شوم','فصل دوم: خانواده','فصل سوم: همکاری در خانواده','فصل چهارم: نیازهای خانواده','فصل پنجم: خانه‌ی ما','فصل ششم: مدرسه‌ی ما','فصل هفتم: از خانه تا مدرسه']}
 ];
-const books=document.getElementById("books");
-subjects.forEach((subject,index)=>{
-const button=document.createElement("button");
-button.className="book";
-button.innerHTML=`<span class="emoji">${subject.icon}</span>${subject.name}`;
-button.onclick=()=>openBook(index);
-books.appendChild(button);
-});
-function openBook(index){
-const subject=subjects[index];
-document.getElementById("bookTitle").textContent=subject.icon+" "+subject.name;
-const list=document.getElementById("chapters");
-list.innerHTML="";
-if(subject.chapters.length===0){
-list.innerHTML="<p>فهرست فصل‌های این کتاب به‌زودی اضافه می‌شود.</p>";
-}else{
-subject.chapters.forEach((chapter,i)=>{
-const button=document.createElement("button");
-button.className="lesson";
-button.textContent=(i+1)+" - "+chapter;
-button.onclick=()=>alert(chapter+"؛ محتوای آموزشی به‌زودی اضافه می‌شود.");
-list.appendChild(button);
-});
-}
-books.style.display="none";
-document.querySelector(".welcome").style.display="none";
-document.getElementById("details").style.display="block";
-}
-function goHome(){
-document.getElementById("details").style.display="none";
-books.style.display="grid";
-document.querySelector(".welcome").style.display="block";
-}
-</script>
-</body>
-</html>
+const subjects=document.getElementById('subjects'),home=document.getElementById('home'),detail=document.getElementById('detail');data.forEach((s,i)=>{let b=document.createElement('button');b.className='subject';b.innerHTML=`<span style="font-size:25px">${s.e}</span><strong>${s.n}</strong><small>${s.c.length} بخش آموزشی</small>`;b.onclick=()=>openSubject(i);subjects.appendChild(b)});function openSubject(i){let s=data[i];document.getElementById('subjectTitle').textContent=s.e+' '+s.n;let box=document.getElementById('chapters');box.innerHTML='';s.c.forEach((c,j)=>{let b=document.createElement('button');b.className='chapter';b.innerHTML=`${c}<span>مرحله ${j+1}</span>`;b.onclick=()=>alert('مرحله‌ی «'+c+'» انتخاب شد. پرسش‌های اختصاصی این مرحله در گام بعدی تکمیل می‌شوند.');box.appendChild(b)});home.classList.add('hide');detail.classList.remove('hide')}document.getElementById('back').onclick=()=>{detail.classList.add('hide');home.classList.remove('hide')};let audio=document.getElementById('bgm'),btn=document.getElementById('musicBtn');btn.onclick=async()=>{if(audio.paused){try{await audio.play();btn.textContent='♫ خاموش کردن موسیقی'}catch(e){btn.textContent='برای پخش دوباره لمس کن'}}else{audio.pause();btn.textContent='♫ روشن کردن موسیقی'}};
+</script></body></html>
