@@ -1,1 +1,91 @@
-
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کلاس سوم</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:linear-gradient(145deg,#f8e9ed,#e8e4f8,#e4f1ed);color:#49445b;min-height:100vh}
+header{text-align:center;padding:28px 12px 20px;background:#ffffff88;border-radius:0 0 30px 30px}
+h1{margin:5px;font-size:30px;color:#75618f}
+header p{font-size:14px}
+main{padding:18px;max-width:750px;margin:auto}
+.welcome{background:#ffffffaa;border-radius:22px;padding:18px;text-align:center;margin-bottom:20px;line-height:2}
+.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.book{border:0;border-radius:22px;padding:20px 8px;min-height:125px;font-size:17px;color:#514b62;background:#ffffffbb;box-shadow:0 4px 12px #82769a22;cursor:pointer}
+.emoji{display:block;font-size:32px;margin-bottom:12px}
+#details{display:none;background:#ffffffbb;padding:20px;border-radius:22px;margin-top:18px;line-height:2}
+.lesson{background:#f4effa;border:0;border-radius:14px;padding:12px;margin:7px 0;width:100%;color:#514b62;text-align:right;font-size:15px}
+.back{background:#8978a7;color:white;border:0;border-radius:12px;padding:10px 20px;margin-top:12px}
+footer{text-align:center;padding:25px 10px;font-size:12px;color:#766d82}
+</style>
+</head>
+<body>
+<header>
+<h1>🌸 کلاس سوم 🌸</h1>
+<p>بازی و یادگیری با شادی و سرگرمی</p>
+</header>
+<main>
+<div class="welcome">
+<strong>به کلاس سوم خوش آمدی! 🎒</strong><br>
+یکی از کتاب‌ها را انتخاب کن و یادگیری را شروع کن.
+</div>
+<div class="books" id="books"></div>
+<section id="details">
+<h2 id="bookTitle"></h2>
+<p>فهرست فصل‌های کتاب:</p>
+<div id="chapters"></div>
+<button class="back" onclick="goHome()">بازگشت</button>
+</section>
+</main>
+<footer>
+بازی آموزشی کلاس سوم<br>
+تهیه و گردآوری: حامد گلستانی<br>
+تمامی حقوق این مجموعه محفوظ است
+</footer>
+<script>
+const subjects=[
+{name:"فارسی",icon:"📖",chapters:[]},
+{name:"ریاضی",icon:"➗",chapters:[]},
+{name:"علوم تجربی",icon:"🔬",chapters:[]},
+{name:"مطالعات اجتماعی",icon:"🌍",chapters:[]},
+{name:"هدیه‌های آسمانی",icon:"🌷",chapters:[]},
+{name:"قرآن",icon:"📗",chapters:[]}
+];
+const books=document.getElementById("books");
+subjects.forEach((subject,index)=>{
+const button=document.createElement("button");
+button.className="book";
+button.innerHTML=`<span class="emoji">${subject.icon}</span>${subject.name}`;
+button.onclick=()=>openBook(index);
+books.appendChild(button);
+});
+function openBook(index){
+const subject=subjects[index];
+document.getElementById("bookTitle").textContent=subject.icon+" "+subject.name;
+const list=document.getElementById("chapters");
+list.innerHTML="";
+if(subject.chapters.length===0){
+list.innerHTML="<p>فهرست فصل‌های این کتاب به‌زودی اضافه می‌شود.</p>";
+}else{
+subject.chapters.forEach((chapter,i)=>{
+const button=document.createElement("button");
+button.className="lesson";
+button.textContent=(i+1)+" - "+chapter;
+button.onclick=()=>alert(chapter+"؛ محتوای آموزشی به‌زودی اضافه می‌شود.");
+list.appendChild(button);
+});
+}
+books.style.display="none";
+document.querySelector(".welcome").style.display="none";
+document.getElementById("details").style.display="block";
+}
+function goHome(){
+document.getElementById("details").style.display="none";
+books.style.display="grid";
+document.querySelector(".welcome").style.display="block";
+}
+</script>
+</body>
+</html>
