@@ -1,13 +1,332 @@
-<!doctype html><n<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#fff8ed"><title>کلاس سوم</title><style>
-:root{--ink:#493c4d;--paper:#fffaf2;--pink:#f6c6d0;--blue:#bfe4e9;--yellow:#f8e4a5;--green:#cce5c5;--purple:#d9c9ed}*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Tahoma,"Vazirmatn",sans-serif;background:radial-gradient(ellipse at 12% 8%,#f8d6dd99 0 9%,transparent 24%),radial-gradient(ellipse at 90% 15%,#c9e8e899 0 11%,transparent 27%),radial-gradient(ellipse at 80% 90%,#f8e7b899 0 12%,transparent 28%),#fffaf2;min-height:100vh}.wrap{max-width:760px;margin:auto;padding:20px 16px 40px}.hero{padding:25px 20px;border-radius:28px;background:linear-gradient(135deg,#fff1d9dd,#f9dce6dd 48%,#d9eff0dd);border:2px solid #fff;box-shadow:0 8px 24px #70566a18;text-align:center}.hero h1{font-size:30px;margin:0 0 8px}.hero p{margin:0;font-size:14px}.top{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 18px;gap:8px}.music{border:0;border-radius:18px;padding:11px 14px;background:#d9c9ed;color:#44334e;font-weight:bold;font-size:14px}.tag{font-size:12px;opacity:.75}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.subject{border:2px solid #fff;border-radius:23px;padding:17px 13px;min-height:118px;text-align:right;box-shadow:0 5px 16px #715c6b12;color:var(--ink);font:inherit;cursor:pointer}.subject strong{display:block;font-size:18px;margin:6px 0}.subject small{font-size:12px;opacity:.8}.subject:nth-child(6n+1){background:#f8d9df}.subject:nth-child(6n+2){background:#d6edf0}.subject:nth-child(6n+3){background:#f8e9b9}.subject:nth-child(6n+4){background:#dcebd4}.subject:nth-child(6n+5){background:#e5d9f0}.subject:nth-child(6n){background:#f6dfc9}.panel{margin-top:16px;background:#ffffffc9;border:2px solid white;border-radius:24px;padding:18px;box-shadow:0 5px 18px #715c6b12}.panel h2{margin:0 0 12px;font-size:20px}.back{border:0;border-radius:14px;background:#eee3f4;padding:9px 13px;font:inherit;color:var(--ink);margin-bottom:12px}.chapter{width:100%;text-align:right;border:1px solid #eadfe7;border-radius:15px;background:#fffdf9;padding:14px;margin:6px 0;color:var(--ink);font:inherit}.chapter span{display:block;font-size:12px;opacity:.65;margin-top:5px}.foot{text-align:center;font-size:12px;opacity:.72;margin:24px 0 8px}.hide{display:none}.notice{font-size:13px;line-height:1.9;background:#fff4d8;border-radius:14px;padding:12px;margin-top:12px}
-</style></head><body><main class="wrap"><header class="hero"><h1>🎨 کلاس سوم</h1><p>بازی و یادگیری با رنگ‌های آبرنگی</p></header><div class="top"><span class="tag">بازی آموزشی پایه سوم دبستان</span><button class="music" id="musicBtn">♫ روشن کردن موسیقی</button></div><section id="home"><div class="grid" id="subjects"></div></section><section id="detail" class="panel hide"><button class="back" id="back">← بازگشت</button><h2 id="subjectTitle"></h2><div id="chapters"></div><div class="notice">بخش‌بندی این نسخه بر اساس کتاب‌های ارسالی تنظیم شده است. بانک پرسش‌های چهارگزینه‌ای هر مرحله باید جداگانه از متن درس‌ها تکمیل و بازبینی شود.</div></section><footer class="foot">بازی آموزشی کلاس سوم<br>تهیه و گردآوری: حامد گلستانی</footer></main><audio id="bgm" loop preload="auto" src="Kodak-Bikalam-06.mp3"></audio><script>
-const data=[
-{n:'ریاضی',e:'➗',c:['فصل ۱: الگوها','فصل ۲: عددهای چهار رقمی','فصل ۳: عددهای کسری','فصل ۴: ضرب و تقسیم','فصل ۵: محیط و مساحت','فصل ۶: جمع و تفریق','فصل ۷: آمار و احتمال','فصل ۸: ضرب عددها']},
-{n:'علوم تجربی',e:'🔬',c:['درس ۱: زنگ علوم','درس ۲: خوراکی‌ها','درس ۳: اندازه‌گیری مواد','درس ۴: مواد اطراف ما','درس ۵: آب ماده‌ی باارزش','درس ۶: زندگی ما و آب','درس ۷: نور و مشاهده‌ی اجسام','درس ۸: جست‌وجو کنیم و بسازیم','درس ۹: نیرو، همه‌جا (۱)','درس ۱۰: نیرو، همه‌جا (۲)','درس ۱۱: بکارید و ببینید']},
-{n:'فارسی',e:'📚',c:['فصل اول: نهادها','فصل دوم: بهداشت','فصل سوم: اخلاق فردی و اجتماعی','فصل چهارم: راه زندگی','فصل پنجم: هنر و ادب','فصل ششم: ایران من','فصل هفتم: طبیعت']},
-{n:'قرآن',e:'📖',c:['فصل اول: آموزش روخوانی قرآن کریم','فصل دوم: آموزش نماز','فصل سوم: انس با قرآن کریم']},
-{n:'هدیه‌های آسمانی',e:'🌷',c:['درس ۱: آستین‌های خالی','درس ۲: غروب یک روز بهاری','درس ۳: همیشه با من','درس ۴: در کاخ نمرود','درس ۵: روز دهم','درس ۶: بانوی قهرمان','درس ۷: بوی بهشت','درس ۸: جشن تکلیف','درس ۹: گفت‌وگو با خدا','درس ۱۰: ماه مهمانی خدا','درس ۱۱: عید مسلمانان','درس ۱۲: سخن آسمانی','درس ۱۳: انتخاب پروانه','درس ۱۴: اُمّ‌ابیها','درس ۱۵: همسفر ناشناس','درس ۱۶: داناترین مردم','درس ۱۷: خواب شیرین','درس ۱۸: آینه‌ی سخنگو','درس ۱۹: گندم از گندم بروید','درس ۲۰: باغ همیشه بهار']},
-{n:'مطالعات اجتماعی',e:'🧭',c:['فصل اول: من بزرگ‌تر می‌شوم','فصل دوم: خانواده','فصل سوم: همکاری در خانواده','فصل چهارم: نیازهای خانواده','فصل پنجم: خانه‌ی ما','فصل ششم: مدرسه‌ی ما','فصل هفتم: از خانه تا مدرسه']}
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#dcefe5">
+<title>کلاس سوم</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial,sans-serif;background:linear-gradient(145deg,#f8f1df,#e5f2eb,#e9e7f7);color:#35433e;line-height:1.9}
+header{text-align:center;padding:24px 12px;background:#d9eadf;border-radius:0 0 28px 28px}
+h1{margin:0;color:#315b4b;font-size:30px}
+header p{margin:5px 0}
+main{max-width:850px;margin:18px auto;padding:12px}
+.panel{background:#ffffffd9;border:1px solid #fff;border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 5px 18px #526b5520}
+h2{font-size:21px;color:#426b59;margin:0 0 12px}
+button,select{font-family:inherit;font-size:15px;border:0;border-radius:13px;padding:11px 15px;margin:5px;cursor:pointer}
+button{background:#8dbda2;color:#173c2c}
+button:disabled{opacity:.5;cursor:default}
+button.secondary{background:#e8e4f4;color:#51466e}
+button.answer{display:block;width:100%;text-align:right;background:#f0f3e9;color:#35433e;border:2px solid #e1e9dc;margin:9px 0}
+button.answer.correct{background:#d9f1dc;border-color:#65a875}
+button.answer.wrong{background:#f9dddd;border-color:#d77d7d}
+.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.book{background:#f1eee1;border:2px solid #e8e2cf;border-radius:17px;padding:15px;text-align:center;cursor:pointer}
+.book strong{display:block;font-size:17px}
+.book span{font-size:28px}
+.book:active{transform:scale(.98)}
+.lesson{display:block;width:100%;text-align:right;background:#f2f0fa;color:#4e496b;margin:7px 0}
+.hidden{display:none!important}
+.muted{color:#718078;font-size:13px}
+#feedback{font-weight:bold;margin:12px 0}
+.progress{height:12px;background:#e6e9e2;border-radius:20px;overflow:hidden}
+#progressBar{height:100%;width:0;background:#79b695}
+footer{text-align:center;padding:20px;color:#63766b;font-size:13px}
+select{background:#f1f3eb;color:#35433e;max-width:100%}
+@media(max-width:420px){h1{font-size:25px}.panel{padding:13px}.books{gap:7px}.book{padding:10px}}
+</style>
+</head>
+<body>
+<header>
+<h1>🌸 کلاس سوم 🌸</h1>
+<p>بازی و یادگیری برای دانش‌آموزان پایه سوم</p>
+</header>
+
+<main>
+<section class="panel">
+<h2>🎵 موسیقی کودکانه</h2>
+<select id="musicChoice">
+<option value="Kodak-Bikalam-06.mp3">آهنگ اول</option>
+<option value="Kodak-Bikalam-10.mp3">آهنگ دوم</option>
+</select>
+<button id="playMusic">▶ پخش موسیقی</button>
+<button id="stopMusic" class="secondary">■ توقف</button>
+<audio id="music" loop></audio>
+<p class="muted">برای پخش موسیقی، فایل‌های MP3 باید کنار index.html در پوشه www باشند.</p>
+</section>
+
+<section class="panel" id="home">
+<h2>📚 کتاب‌های درسی</h2>
+<div class="books" id="bookList"></div>
+</section>
+
+<section class="panel hidden" id="lessonsPanel">
+<button class="secondary" onclick="goHome()">⬅ بازگشت به کتاب‌ها</button>
+<h2 id="bookTitle"></h2>
+<p class="muted">یک درس را انتخاب کن و به پرسش‌ها پاسخ بده.</p>
+<div id="lessonList"></div>
+</section>
+
+<section class="panel hidden" id="quizPanel">
+<button class="secondary" onclick="backToLessons()">⬅ بازگشت به درس‌ها</button>
+<h2 id="quizTitle"></h2>
+<p id="questionNumber"></p>
+<div class="progress"><div id="progressBar"></div></div>
+<h3 id="questionText"></h3>
+<div id="answers"></div>
+<p id="feedback"></p>
+<div>
+<button class="secondary" id="prevBtn">سؤال قبلی</button>
+<button id="nextBtn">سؤال بعدی</button>
+</div>
+<p id="scoreText" class="muted"></p>
+</section>
+
+<section class="panel">
+<h2>🏆 گزارش پیشرفت</h2>
+<p id="report">هنوز آزمونی انجام نداده‌ای. یک درس را انتخاب کن و شروع کن!</p>
+<button class="secondary" onclick="showReport()">به‌روزرسانی گزارش</button>
+</section>
+</main>
+
+<footer>تهیه و گردآوری: حامد گلستانی</footer>
+
+<script>
+const books = [
+{
+name:"فارسی",icon:"📖",lessons:["محله ما","زنگ ورزش","آسمان آبی، طبیعت پاک","آواز گنجشک","بلدرچین و برزگر","فداکاران","کار نیک","پیام‌آور مهربانی","بوی نرگس","یار مهربان"],
+questions:[
+["کدام گزینه نام یک حرف است؟","الف","ب","کتاب","مدرسه",0],
+["مخالف واژه روشن چیست؟","تاریک","زیبا","بلند","گرم",0],
+["کدام واژه نام یک جانور است؟","درخت","گنجشک","مداد","دفتر",1],
+["کدام جمله نشانه پرسش دارد؟","امروز هوا خوب است.","چه کتاب زیبایی!","به مدرسه می‌روی؟","من بازی می‌کنم.",2],
+["کدام واژه جمع است؟","دانش‌آموزان","مدرسه","کتاب","درخت",0],
+["هم‌معنی شادی کدام است؟","اندوه","خوشحالی","خستگی","ترس",1],
+["کدام واژه درست نوشته شده است؟","مسعول","مسئول","مسول","مصئول",1],
+["کدام گزینه یک جمله کامل است؟","درخت سبز","پرنده زیبا","علی به مدرسه رفت.","کتاب آبی",2],
+["مخالف واژه آغاز چیست؟","شروع","پایان","ابتدا","نخست",1],
+["کدام مورد برای پاکیزگی طبیعت خوب است؟","ریختن زباله","شکستن شاخه","کاشت درخت","آلودن آب",2]
+]},
+{
+name:"ریاضی",icon:"➗",lessons:["الگوها","عددهای چهاررقمی","عددهای کسری","ضرب و تقسیم","محیط و مساحت","جمع و تفریق","آمار و احتمال","اندازه‌گیری"],
+questions:[
+["حاصل ۷ × ۸ کدام است؟","۵۴","۵۶","۶۴","۴۸",1],
+["عدد بعد از ۳۹۹۹ چیست؟","۳۹۹۸","۴۰۰۰","۳۹۰۰","۴۰۹۹",1],
+["نصف ۱۸ چند است؟","۸","۹","۱۰","۱۲",1],
+["حاصل ۴۵ + ۲۷ چند است؟","۶۲","۷۲","۷۰","۷۳",1],
+["حاصل ۸۰ − ۳۶ چند است؟","۴۴","۴۶","۵۴","۴۲",0],
+["یک ساعت چند دقیقه است؟","۳۰","۴۵","۶۰","۱۰۰",2],
+["محیط مربع با ضلع ۵ سانتی‌متر چند است؟","۱۰","۱۵","۲۰","۲۵",2],
+["کدام عدد زوج است؟","۱۳","۲۱","۳۵","۴۸",3],
+["حاصل ۶ × ۶ چند است؟","۳۰","۳۲","۳۶","۴۲",2],
+["یک‌چهارم ۲۰ چند می‌شود؟","۴","۵","۱۰","۱۵",1]
+]},
+{
+name:"علوم تجربی",icon:"🔬",lessons:["زنگ علوم","خوراکی‌ها","مواد اطراف ما","اندازه‌گیری مواد","آب ماده باارزش","زندگی ما و آب","نور و مشاهده اجسام","جست‌وجو کنیم و بسازیم"],
+questions:[
+["کدام مورد برای زنده ماندن انسان ضروری است؟","آب","پلاستیک","شیشه","آهن",0],
+["گیاهان برای رشد به چه چیزی نیاز دارند؟","نور و آب","فقط سنگ","فقط شن","پلاستیک",0],
+["آب در اثر سرد شدن زیاد به چه تبدیل می‌شود؟","بخار","یخ","هوا","خاک",1],
+["کدام جانور در آب زندگی می‌کند؟","گربه","ماهی","گنجشک","گاو",1],
+["کدام حس برای شنیدن صداست؟","بینایی","چشایی","شنوایی","بویایی",2],
+["کدام ماده شفاف است؟","چوب","سنگ","شیشه تمیز","مقوا",2],
+["خورشید چه چیزی به زمین می‌دهد؟","نور و گرما","برف","خاک","باران",0],
+["کدام کار به صرفه‌جویی آب کمک می‌کند؟","باز گذاشتن شیر","بستن شیر هنگام مسواک","شستن حیاط با آب زیاد","بازی با آب",1],
+["کدام بخش گیاه آب را جذب می‌کند؟","گلبرگ","ریشه","میوه","دانه",1],
+["کدام جانور تخم می‌گذارد؟","مرغ","گربه","گاو","گوسفند",0]
+]},
+{
+name:"مطالعات اجتماعی",icon:"🌍",lessons:["من به دنیا آمدم","من بزرگ‌تر شده‌ام","آیا ما مثل هم هستیم؟","اعضای خانواده","خانواده‌ام را دوست دارم","تغییر در خانواده","از بزرگ‌ترها قدردانی کنیم","چرا با هم همکاری می‌کنیم؟","مقررات خانه ما","نیازهای خانواده","منابع","درست مصرف کنیم","بازیافت","خانه‌ام را دوست دارم","خانه‌ها با هم تفاوت دارند","خانه شما چه شکلی است؟","از خانه محافظت کنیم","مدرسه دوست‌داشتنی ما","مکان‌های مدرسه را بشناسیم","خانه شما کجاست؟","جهت‌های اصلی","پست","ایمنی در کوچه و خیابان"],
+questions:[
+["کدام مورد یکی از اعضای خانواده است؟","مادر","راننده اتوبوس","فروشنده","پستچی",0],
+["برای همکاری در خانه چه کار خوبی می‌توانیم انجام دهیم؟","پخش کردن وسایل","کمک در مرتب کردن خانه","کثیف کردن اتاق","دعوا کردن",1],
+["کدام جهت روبه‌روی شمال است؟","شرق","غرب","جنوب","شمال",2],
+["در خیابان از کجا باید عبور کنیم؟","وسط خیابان","خط عابر پیاده","بین خودروها","هر جا",1],
+["کدام مکان در مدرسه وجود دارد؟","کلاس درس","فرودگاه","بیمارستان","ایستگاه قطار",0],
+["برای فرستادن نامه از چه جایی کمک می‌گیریم؟","نانوایی","اداره پست","پارک","کتابخانه",1],
+["کدام کار نشانه مصرف درست است؟","باز گذاشتن آب","روشن گذاشتن چراغ بی‌دلیل","خاموش کردن چراغ اضافی","دور ریختن غذا",2],
+["چرا باید از بزرگ‌ترها قدردانی کنیم؟","چون به ما کمک و محبت می‌کنند","چون همیشه بازی می‌کنند","چون مدرسه می‌روند","چون خرید می‌کنند",0],
+["کدام مورد قابل بازیافت است؟","بطری پلاستیکی","غذای فاسد","دود","آب کثیف",0],
+["کدام رفتار در مدرسه درست است؟","رعایت نوبت","هل دادن دوستان","نوشتن روی دیوار","داد زدن در کلاس",0]
+]},
+{
+name:"هدیه‌های آسمانی",icon:"🌷",lessons:["آستین‌های خالی","غروب یک روز بهاری","همیشه با من","در کاخ نمرود","روز دهم","بانوی قهرمان","بوی بهشت","جشن تکلیف","گفت‌وگو با خدا","ماه مهمانی خدا","عید مسلمانان","سخن آسمانی","انتخاب پروانه","ام ابیها","همسفر ناشناس","داناترین مردم","خواب شیرین","آینه سخنگو","گندم از گندم بروید","باغ همیشه بهار"],
+questions:[
+["خداوند چه کسی را دوست دارد؟","انسان مهربان و نیکوکار","انسان آزاردهنده","انسان دروغگو","انسان تنبل",0],
+["نماز را برای چه کسی می‌خوانیم؟","دوستان","خداوند","همسایه","معلم",1],
+["ماه رمضان ماه چیست؟","مهمانی خدا","مسافرت","بازی","خرید",0],
+["قرآن کتاب آسمانی کدام دین است؟","اسلام","مسیحیت","یهودیت","بودایی",0],
+["کدام کار نشانه مهربانی است؟","کمک به نیازمندان","آزار دیگران","تمسخر دوستان","دروغ گفتن",0],
+["پیش از غذا خوردن چه کاری پسندیده است؟","شستن دست‌ها","دویدن","خوابیدن","فریاد زدن",0],
+["عید فطر پس از کدام ماه است؟","محرم","رمضان","رجب","ذی‌الحجه",1],
+["راستگویی چه نتیجه‌ای دارد؟","اعتماد دیگران","ناراحتی همه","دعوا","ترس",0],
+["در برابر نعمت‌های خدا چه باید باشیم؟","ناسپاس","شکرگزار","بی‌تفاوت","عصبانی",1],
+["کدام کار به دیگران کمک می‌کند؟","بخشش و همکاری","خودخواهی","آزار","دروغ",0]
+]},
+{
+name:"قرآن",icon:"📗",lessons:["آموزش قرآن","سوره‌های کوتاه","روخوانی قرآن","پیام‌های قرآنی"],
+questions:[
+["قرآن کتاب آسمانی کدام دین است؟","اسلام","مسیحیت","یهودیت","زرتشتی",0],
+["قرآن به چه زبانی نازل شده است؟","فارسی","عربی","انگلیسی","ترکی",1],
+["پیش از خواندن قرآن چه کاری پسندیده است؟","با وضو بودن","خوردن غذا","دویدن","خوابیدن",0],
+["اولین سوره قرآن چیست؟","ناس","فلق","حمد","توحید",2],
+["کدام سوره با «قُلْ هُوَ اللَّهُ أَحَدٌ» آغاز می‌شود؟","توحید","ناس","فلق","کوثر",0],
+["قرآن ما را به چه کاری دعوت می‌کند؟","نیکی","دروغ","آزار","ناسپاسی",0],
+["به پیامبر اسلام چه می‌گوییم؟","حضرت محمد (ص)","حضرت موسی","حضرت عیسی","حضرت نوح",0],
+["کدام کار هنگام خواندن قرآن مناسب است؟","با احترام گوش دادن","صحبت بلند","بازی کردن","بی‌توجهی",0],
+["قرآن چند جزء دارد؟","۲۰","۲۵","۳۰","۴۰",2],
+["کدام مورد از آداب قرآن است؟","پاکیزگی و احترام","بی‌احترامی","پاره کردن صفحات","گذاشتن روی زمین آلوده",0]
+]}
 ];
-const subjects=document.getElementById('subjects'),home=document.getElementById('home'),detail=document.getElementById('detail');data.forEach((s,i)=>{let b=document.createElement('button');b.className='subject';b.innerHTML=`<span style="font-size:25px">${s.e}</span><strong>${s.n}</strong><small>${s.c.length} بخش آموزشی</small>`;b.onclick=()=>openSubject(i);subjects.appendChild(b)});function openSubject(i){let s=data[i];document.getElementById('subjectTitle').textContent=s.e+' '+s.n;let box=document.getElementById('chapters');box.innerHTML='';s.c.forEach((c,j)=>{let b=document.createElement('button');b.className='chapter';b.innerHTML=`${c}<span>مرحله ${j+1}</span>`;b.onclick=()=>alert('مرحله‌ی «'+c+'» انتخاب شد. پرسش‌های اختصاصی این مرحله در گام بعدی تکمیل می‌شوند.');box.appendChild(b)});home.classList.add('hide');detail.classList.remove('hide')}document.getElementById('back').onclick=()=>{detail.classList.add('hide');home.classList.remove('hide')};let audio=document.getElementById('bgm'),btn=document.getElementById('musicBtn');btn.onclick=async()=>{if(audio.paused){try{await audio.play();btn.textContent='♫ خاموش کردن موسیقی'}catch(e){btn.textContent='برای پخش دوباره لمس کن'}}else{audio.pause();btn.textContent='♫ روشن کردن موسیقی'}};
-</script></body></html>
+
+let currentBook=null;
+let currentLesson="";
+let currentQuestion=0;
+let chosen={};
+let score=0;
+
+const $=id=>document.getElementById(id);
+
+function saveProgress(){
+ try{
+  localStorage.setItem("kelasSevomProgress",JSON.stringify({
+   results:JSON.parse(localStorage.getItem("kelasSevomResults")||"[]")
+  }));
+ }catch(e){}
+}
+
+function renderBooks(){
+ $("bookList").innerHTML=books.map((b,i)=>
+ `<div class="book" onclick="openBook(${i})"><span>${b.icon}</span><strong>${b.name}</strong><small>مشاهده درس‌ها</small></div>`
+ ).join("");
+}
+function openBook(i){
+ currentBook=books[i];
+ $("home").classList.add("hidden");
+ $("quizPanel").classList.add("hidden");
+ $("lessonsPanel").classList.remove("hidden");
+ $("bookTitle").textContent=currentBook.icon+" کتاب "+currentBook.name;
+ $("lessonList").innerHTML=currentBook.lessons.map((l,n)=>
+ `<button class="lesson" onclick="startQuiz(${n})">${n+1}. ${l}　🎯 شروع آزمون</button>`
+ ).join("");
+}
+function goHome(){
+ $("home").classList.remove("hidden");
+ $("lessonsPanel").classList.add("hidden");
+ $("quizPanel").classList.add("hidden");
+}
+function backToLessons(){
+ $("quizPanel").classList.add("hidden");
+ $("lessonsPanel").classList.remove("hidden");
+}
+function startQuiz(n){
+ currentLesson=currentBook.lessons[n];
+ currentQuestion=0;
+ chosen={};
+ score=0;
+ $("lessonsPanel").classList.add("hidden");
+ $("quizPanel").classList.remove("hidden");
+ $("quizTitle").textContent=currentBook.name+" - "+currentLesson;
+ renderQuestion();
+}
+function renderQuestion(){
+ const q=currentBook.questions[currentQuestion];
+ $("questionNumber").textContent="پرسش "+(currentQuestion+1)+" از "+currentBook.questions.length;
+ $("progressBar").style.width=((currentQuestion+1)/currentBook.questions.length*100)+"%";
+ $("questionText").textContent=q[0];
+ $("answers").innerHTML="";
+ for(let i=1;i<=4;i++){
+  const btn=document.createElement("button");
+  btn.className="answer";
+  btn.textContent=["الف) ","ب) ","ج) ","د) "][i-1]+q[i];
+  btn.disabled=chosen[currentQuestion]!==undefined;
+  if(chosen[currentQuestion]!==undefined){
+   if(i-1===q[5])btn.classList.add("correct");
+   else if(i-1===chosen[currentQuestion])btn.classList.add("wrong");
+  }
+  btn.onclick=()=>chooseAnswer(i-1);
+  $("answers").appendChild(btn);
+ }
+ if(chosen[currentQuestion]===undefined){
+  $("feedback").textContent="";
+ }else{
+  $("feedback").textContent=chosen[currentQuestion]===q[5]?"آفرین! پاسخ درست است 🌟":"اشکالی ندارد؛ پاسخ درست: "+q[q[5]+1];
+ }
+ $("prevBtn").disabled=currentQuestion===0;
+ $("nextBtn").textContent=currentQuestion===currentBook.questions.length-1?"پایان آزمون":"سؤال بعدی";
+ $("scoreText").textContent="پاسخ‌های درست: "+score;
+}
+function chooseAnswer(answer){
+ if(chosen[currentQuestion]!==undefined)return;
+ chosen[currentQuestion]=answer;
+ if(answer===currentBook.questions[currentQuestion][5])score++;
+ renderQuestion();
+}
+function finishQuiz(){
+ const total=currentBook.questions.length;
+ const result={
+  book:currentBook.name,
+  lesson:currentLesson,
+  score:score,
+  total:total,
+  date:new Date().toLocaleDateString("fa-IR")
+ };
+ let results=[];
+ try{results=JSON.parse(localStorage.getItem("kelasSevomResults")||"[]")}catch(e){}
+ results.push(result);
+ localStorage.setItem("kelasSevomResults",JSON.stringify(results));
+ $("questionText").textContent="آزمون تمام شد! 🎉";
+ $("answers").innerHTML="";
+ $("feedback").textContent="امتیاز تو: "+score+" از "+total;
+ $("questionNumber").textContent="نتیجه آزمون";
+ $("prevBtn").disabled=true;
+ $("nextBtn").textContent="بازگشت به درس‌ها";
+ $("nextBtn").onclick=backToLessons;
+ $("scoreText").textContent="آفرین که تلاش کردی!";
+ $("progressBar").style.width="100%";
+ showReport();
+}
+function showReport(){
+ let results=[];
+ try{results=JSON.parse(localStorage.getItem("kelasSevomResults")||"[]")}catch(e){}
+ if(results.length===0){
+  $("report").textContent="هنوز آزمونی انجام نداده‌ای.";
+  return;
+ }
+ const sum=results.reduce((a,r)=>a+r.score,0);
+ const total=results.reduce((a,r)=>a+r.total,0);
+ $("report").innerHTML="تعداد آزمون‌ها: "+results.length+
+ "<br>مجموع پاسخ‌های درست: "+sum+
+ "<br>مجموع پرسش‌ها: "+total+
+ "<br>درصد پاسخ‌های درست: "+Math.round(sum/total*100)+"٪"+
+ "<br><br>"+results.slice(-8).reverse().map(r=>
+ r.book+"، "+r.lesson+": "+r.score+" از "+r.total+" ("+r.date+")"
+ ).join("<br>");
+}
+$("prevBtn").onclick=()=>{
+ if(currentQuestion>0){currentQuestion--;renderQuestion();}
+};
+$("nextBtn").onclick=()=>{
+ if(currentQuestion<currentBook.questions.length-1){
+  currentQuestion++;renderQuestion();
+ }else{
+  finishQuiz();
+ }
+};
+const music=$("music");
+$("musicChoice").onchange=()=>{
+ music.src=$("musicChoice").value;
+};
+$("playMusic").onclick=()=>{
+ if(!music.src)music.src=$("musicChoice").value;
+ music.play().catch(()=>alert("فایل موسیقی را بررسی کن و دوباره تلاش کن."));
+};
+$("stopMusic").onclick=()=>music.pause();
+
+renderBooks();
+showReport();
+</script>
+</body>
+</html>
